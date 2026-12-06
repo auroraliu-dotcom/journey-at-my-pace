@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CHIFURE × KEIO · Journey at My Pace</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1F2328;--bg:#FCFCFB;--pale:#EDF2F7;--pale2:#DCE6F0;--blue:#4A7DBA;--eb:#4E6A87;--rule:#D5DCE4;--mute:#6B7480}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+.app{max-width:460px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:18px 20px calc(22px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.18em;font-weight:600;color:var(--eb)}
+header span:last-child{color:var(--mute);font-weight:500;letter-spacing:.08em}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 22px}
+.stages div{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.stages div::before{content:"";display:block;height:4px;border-radius:4px;background:var(--rule);margin-bottom:6px}
+.stages div.on{color:var(--ink);font-weight:600}.stages div.on::before,.stages div.done::before{background:var(--blue)}
+.k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--eb);font-weight:600;margin:0 0 8px}
+h1{font-family:'Poppins',sans-serif;font-size:28px;line-height:1.15;font-weight:600;margin:0 0 20px}
+.lead{color:var(--mute);margin:0 0 20px;font-size:15px;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 10px 14px;border:1.5px solid var(--rule);border-radius:18px;background:#fff;text-align:center;font-size:15px;transition:transform .15s,border-color .15s}
+.opt:active{transform:scale(.97)}.opt[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 3px var(--pale2)}
+.opt svg{width:34px;height:52px}.opt small{color:var(--mute);font-size:12px}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;border:1.5px solid var(--rule);border-radius:16px;background:#fff;font-size:16px}
+.row small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+.row::after{content:"→";color:var(--blue)}
+.exp{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;padding:10px;border:1.5px solid var(--rule);border-radius:16px;background:#fff}
+.exp img{width:96px;height:72px;object-fit:cover;border-radius:10px}
+.exp b{display:block;font-family:'Poppins',sans-serif;font-weight:600;font-size:15px}
+.exp span{display:block;font-size:13px;color:var(--ink);margin-top:2px;line-height:1.35}
+.exp em{display:block;font-style:normal;font-size:14px;color:var(--eb);margin-top:4px}
+.exp[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 3px var(--pale2)}
+.note{font-size:12px;color:var(--mute);margin-top:14px;line-height:1.5}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:block;text-align:center;padding:15px;border-radius:999px;background:var(--ink);color:#fff;font-size:16px;font-weight:500}
+.btn.blue{background:var(--blue)}
+.btn.g{background:none;color:var(--ink);border:1.5px solid var(--rule)}
+.foot{margin-top:auto;padding-top:20px;display:flex;flex-direction:column;gap:10px}
+.wait{display:flex;flex-direction:column;align-items:center;gap:16px;padding:40px 0;color:var(--mute)}
+.spin{width:34px;height:34px;border:3px solid var(--rule);border-top-color:var(--blue);border-radius:50%;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.pass{background:#fff;border:2px solid var(--ink);border-radius:20px;overflow:hidden;animation:pop .5s cubic-bezier(.3,1.4,.5,1) both}@keyframes pop{from{transform:translateY(20px) scale(.96);opacity:0}}
+.pass .top{background:var(--blue);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:baseline}
+.pass .top b{font-weight:600;letter-spacing:.06em}.pass .top span{font-size:12px;letter-spacing:.12em}
+.route{display:flex;align-items:center;gap:10px;padding:14px 18px 4px;font-size:20px;font-family:'Poppins',sans-serif;font-weight:600}.route i{flex:1;height:3px;background:var(--blue);border-radius:3px}
+.li{display:flex;gap:12px;align-items:center;padding:11px 18px;border-top:1px dashed var(--rule);font-size:15px}
+.ic{width:36px;height:36px;flex:none;border-radius:50%;background:var(--pale);display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:15px;font-weight:600}
+.ic svg{width:20px;height:30px}
+.li small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.bonus .ic{background:#F6D36B;color:var(--ink)}
+.prof{background:#fff;border:1.5px solid var(--rule);border-radius:20px;overflow:hidden}
+.prof .hd{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--pale)}
+.prof .hd b{font-family:'Poppins',sans-serif;font-weight:600}
+.tag{font-size:11px;font-weight:600;letter-spacing:.06em;padding:3px 8px;border-radius:999px;border:1.5px solid var(--eb);color:var(--eb)}
+.pr{padding:12px 16px;border-top:1px solid var(--rule);display:flex;gap:12px;align-items:flex-start}
+.pr .ic{margin-top:2px}
+.pr p{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--eb);font-weight:600}
+.pr div div{font-size:15px;margin-top:3px;line-height:1.4}
+.pr ul{margin:4px 0 0;padding-left:18px;font-size:14px;line-height:1.5}
+.lock{color:var(--mute);font-style:italic}
+.rw{margin-top:14px;border-radius:18px;padding:16px;background:linear-gradient(135deg,#6C9AD6,#3F6EAD);color:#fff}
+.rw b{font-family:'Poppins',sans-serif;font-weight:600;font-size:17px}
+.rw .bar{height:8px;border-radius:4px;background:rgba(255,255,255,.35);margin:10px 0 8px;overflow:hidden}.rw .bar i{display:block;height:100%;width:65%;background:#F6D36B;border-radius:4px}
+.rw small{font-size:12px;opacity:.9}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}.conf i{position:absolute;top:-14px;border-radius:2px;animation:cfall 2.2s ease-in forwards}@keyframes cfall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+.stages{grid-template-columns:repeat(4,1fr)!important}
+.ben{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:13px 14px;border:1.5px solid var(--rule);border-radius:16px;background:#fff;font-size:15px;line-height:1.35}
+.ben .ic{width:44px;height:44px;font-size:19px}.ben[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 3px var(--pale2)}
+.live{margin-top:16px;background:#fff;border:1.5px solid var(--rule);border-radius:18px;padding:14px 16px 12px}
+.lh{display:flex;align-items:center;gap:8px;margin-bottom:10px}.lh b{font-family:'Poppins',sans-serif;font-weight:600;font-size:15px}.lh small{margin-left:auto;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.dot{width:8px;height:8px;border-radius:50%;background:#B8C0CA}.dot.s-live{background:#3FA672;box-shadow:0 0 0 0 rgba(63,166,114,.5);animation:pulse 1.8s infinite}@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(63,166,114,0)}100%{box-shadow:0 0 0 0 rgba(63,166,114,0)}}
+.dot.s-error,.dot.s-off{background:#D9534F}
+.lq{margin:-4px 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--eb);font-weight:600}
+.lr{margin:8px 0}.lt{display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.3}.lt b{font-weight:600;white-space:nowrap}.lt small{font-weight:400;color:var(--mute)}
+.lb{height:9px;border-radius:5px;background:var(--pale);margin-top:4px;overflow:hidden}.lb i{display:block;height:100%;background:#9DB7D8;border-radius:5px;transition:width .5s ease}
+.lr.me .lb i{background:var(--blue)}.lr.me .lt span::after{content:" · You";color:var(--blue);font-weight:600}
+.ln{margin:10px 0 0;font-size:12px;color:var(--mute)}.ln b{color:var(--ink)}
+.lnote{font-size:12px;color:var(--mute);margin:10px 0 0}
+.fade{animation:fd .35s ease both}@keyframes fd{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.conf{display:none}*{animation:none!important;transition:none!important}}
+</style></head><body><div class="app" id="app"></div>
+<script type="module">
+import {start,vote,onChange,resultsHTML,state} from './live.js';
+const ITEM={moist:`<svg viewBox="0 0 40 60"><rect x="15" y="2" width="10" height="6" fill="#fff" stroke="#222" stroke-width="1.6"/><path d="M20 2h8" stroke="#222" stroke-width="1.6"/><rect x="9" y="8" width="22" height="49" rx="6" fill="#DDF0EE" stroke="#222" stroke-width="1.6"/><rect x="12" y="25" width="16" height="15" rx="2" fill="#fff"/><path d="M15 32h10" stroke="#6FB7B0" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+ bright:`<svg viewBox="0 0 40 60"><rect x="13" y="2" width="14" height="10" rx="2" fill="#fff" stroke="#222" stroke-width="1.6"/><rect x="8" y="12" width="24" height="45" rx="4" fill="#7DC3E8" stroke="#222" stroke-width="1.6"/><rect x="11" y="18" width="18" height="16" fill="#fff"/><path d="M14 23h12M14 28h8" stroke="#E46E7D" stroke-width="2" stroke-linecap="round"/></svg>`,
+ base:`<svg viewBox="0 0 40 60"><path d="M9 4h22l-3 42H12z" fill="#F7F1EA" stroke="#222" stroke-width="1.6"/><rect x="13" y="46" width="14" height="11" rx="2" fill="#fff" stroke="#222" stroke-width="1.6"/><circle cx="20" cy="22" r="5" fill="#E9CDB2"/></svg>`,
+ uv:`<svg viewBox="0 0 40 60"><path d="M9 4h22l-3 42H12z" fill="#FBE3A0" stroke="#222" stroke-width="1.6"/><rect x="13" y="46" width="14" height="11" rx="2" fill="#F39B4B" stroke="#222" stroke-width="1.6"/><circle cx="20" cy="21" r="4.5" fill="#F39B4B"/><path d="M20 12v3M20 27v3M11 21h3M26 21h3" stroke="#F39B4B" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+ lip:`<svg viewBox="0 0 40 60"><rect x="4" y="16" width="32" height="32" rx="5" fill="#FFFFFF" stroke="#222" stroke-width="1.6"/><rect x="9" y="21" width="22" height="22" rx="3" fill="#B96E72"/><path d="M12 25l5-2" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>`};
+const SAMPLES={moist:['Daily Moisture','Hydrating care'],bright:['Brightening Care','Brightening Lotion TA'],base:['Base Makeup','BB Cream N'],uv:['UV Protection','Sun care'],lip:['Lip & Color','Lip & Cheek Balm']};
+const EXPS={pbs:['Personal Beauty Sessions','counter6f','','Access: Sample Station invitation'],
+color:['The Color Edit','stylebook','','Access: STYLE BOOK clothing purchase'],
+bag:['Makeup Bag Edit','bag','','Access: Keio BEAUTY LINE event reservation'],
+portrait:['Portrait Day','kimono','','Access: ITSUKI booking + KEIO Points']};
+const BEN={refill:['Extra rewards for refills','↻'],events:['Priority access to beauty events','★'],factory:['Exclusive factory & research center visits','⌂'],testing:['Product testing & research participation','✎']};
+const KEY='jamp_demo_v2';
+const blank=()=>({step:0,sample:null,cm:null,km:null,exp:null,ben:null});
+let S=blank();try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s.step==='number')S=Object.assign(blank(),s);if(S.cm==='wait')S.cm=null}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=document.getElementById('app');
+function stages(){const st=S.step<=3?0:S.step===4?1:S.step===5?2:3;return `<div class="stages">${['Sample','6F','Profile','Perks'].map((t,i)=>`<div class="${i===st?'on':i<st?'done':''}">${i+1} · ${t}</div>`).join('')}</div>`}
+function head(){return `<header><span>CHIFURE × KEIO</span><span>JOURNEY AT MY PACE</span></header>${stages()}`}
+const bonus=()=>S.km==='have'||S.km==='apply';
+const KMAP={have:'have',apply:'apply',none:'none'};
+const live=q=>`<div data-live="${q}">${resultsHTML(q)}</div>`;
+function render(){let b='';
+if(S.step===0){b=`<p class="k">Sample Station · B1</p><h1>Choose one sample.</h1>
+<div class="grid">${Object.entries(SAMPLES).map(([k,[n,d]])=>`<button class="opt" data-s="${k}" aria-pressed="${S.sample===k}">${ITEM[k]}<span>${n}<br><small>${d}</small></span></button>`).join('')}</div>
+${S.sample?live('sample'):''}
+<div class="foot">${S.sample?`<button class="btn" data-go="1">Continue</button>`:''}</div>`}
+else if(S.step===1){b=S.cm==='wait'?`<p class="k">Sample Station · B1</p><h1>My CHIFURE</h1><div class="wait"><div class="spin"></div>Checking… (demo)</div>`:
+`<p class="k">Sample Station · B1</p><h1>Join or verify My CHIFURE.</h1>
+<div class="list"><button class="row" data-cm="new"><span>Join</span></button>
+<button class="row" data-cm="verify"><span>I’m a member</span></button>
+<button class="row" data-cm="desk"><span>Register at the desk</span></button></div>
+<div class="foot"><button class="btn g" data-go="0">Back</button></div>`}
+else if(S.step===2){b=`<p class="k">Sample Station · B1</p><h1>KEIO Passport Card?</h1>
+<div class="list"><button class="row" data-km="have"><span>I have one</span></button>
+<button class="row" data-km="apply"><span>Apply now</span></button>
+<button class="row" data-km="none"><span>Not now</span></button></div>
+<div class="foot"><button class="btn g" data-go="1">Back</button></div>`}
+else if(S.step===3){const [n,d]=SAMPLES[S.sample];
+b=`<p class="k">Your benefits</p><h1>Here’s your My Pace Pass.</h1>
+<div class="pass"><div class="top"><b>MY PACE PASS</b><span>CHIFURE × KEIO</span></div>
+<div class="route"><span>B1</span><i></i><span>6F</span></div>
+<div class="li"><span class="ic">${ITEM[S.sample]}</span><span>${n} sample</span></div>
+<div class="li"><span class="ic">15′</span><span>15-min session on 6F</span></div>
+${bonus()?`<div class="li bonus"><span class="ic">+1</span><span>+1 KEIO bonus sample</span></div>`:''}
+</div>
+${live('keio')}
+<div class="foot"><button class="btn blue" data-go="4">Next</button></div>`}
+else if(S.step===4){b=`<p class="k">CHIFURE counter · 6F</p><h1>What would bring you to the 6F counter?</h1>
+<div class="list">${Object.entries(EXPS).map(([k,[n,img,d,e]])=>`<button class="exp" data-e="${k}" aria-pressed="${S.exp===k}"><img src="img/${img}.jpg" alt=""><div><b>${n}</b><em>${e}</em></div></button>`).join('')}</div>
+${S.exp?live('exp'):''}
+<div class="foot">${S.exp?`<button class="btn blue" data-go="5">See my Beauty Profile</button>`:''}<button class="btn g" data-go="3">Back</button></div>`}
+else if(S.step===5){const [n,d]=SAMPLES[S.sample];const e=EXPS[S.exp];
+b=`<p class="k">My CHIFURE app</p><h1>My Beauty Profile</h1>
+<div class="prof"><div class="hd"><b>My Beauty Profile</b><span class="tag">PROPOSED</span></div>
+<div class="pr"><span class="ic">${ITEM[S.sample]}</span><div><p>My selected sample</p><div>${n}</div></div></div>
+<div class="pr"><span class="ic">6F</span><div><p>My interested experience</p><div>${e[0]}</div></div></div>
+<div class="pr"><span class="ic">✓</span><div><p>My membership benefits</p><ul><li>Free sample</li><li>15-min session on 6F</li>${bonus()?'<li>+1 KEIO bonus sample</li>':''}</ul></div></div>
+<div class="pr"><span class="ic">◎</span><div><p>My product recommendations</p><div class="lock">Available after consultation</div></div></div>
+<div class="pr"><span class="ic">☀</span><div><p>My beauty routine</p><div class="lock">Available after consultation</div></div></div>
+</div>
+<div class="rw"><b>Refill Rewards</b><div class="bar"><i></i></div><small>Refill bonus points</small></div>
+<div class="foot"><button class="btn blue" data-go="6">Next</button><button class="btn g" data-go="4">Back</button></div>`}
+else if(S.step===6){b=`<p class="k">My CHIFURE · Membership</p><h1>What would make you stay?</h1>
+<div class="list">${Object.entries(BEN).map(([k,[n,ic]])=>`<button class="ben" data-b="${k}" aria-pressed="${S.ben===k}"><span class="ic">${ic}</span><span>${n}</span></button>`).join('')}</div>
+${S.ben?live('benefit'):''}
+<div class="foot">${S.ben?`<button class="btn blue" data-go="7">See all live results</button>`:''}<button class="btn g" data-go="5">Back</button></div>`}
+else{b=`<p class="k">Everyone in the room</p><h1>Live Results</h1>
+${['sample','keio','exp','benefit'].map(q=>`<div data-live="${q}" data-sub="1">${resultsHTML(q,{title:QT[q]})}</div>`).join('')}
+<div class="foot"><button class="btn g" data-reset="1">Start over</button></div>`}
+const an=S.step!==window._ls;window._ls=S.step;$.innerHTML=head()+`<div class="${an?'fade':''}" style="display:flex;flex-direction:column;flex:1">${b}</div>`;if(an)window.scrollTo(0,0);save()}
+const QT={sample:'Sample Preference',keio:'KEIO Membership Interest',exp:'Beauty Experience Preference',benefit:'Membership Benefit Preference'};
+// Refresh only the live blocks when shared data changes, so the screen does not jump.
+onChange(()=>{document.querySelectorAll('[data-live]').forEach(el=>{const q=el.dataset.live;el.innerHTML=resultsHTML(q,el.dataset.sub?{title:QT[q]}:{})})});
+function confetti(n=60){const C=['#4A7DBA','#F2C14E','#E06B7D','#7BC4B2','#DCE6F0','#1F2328'];let h='';for(let i=0;i<n;i++){const w=6+Math.random()*8;h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;background:${C[i%C.length]};width:${w.toFixed(0)}px;height:${(w*.5).toFixed(0)}px;animation-delay:${(Math.random()*.6).toFixed(2)}s;animation-duration:${(1.8+Math.random()*1.2).toFixed(2)}s"></i>`}const d=document.createElement('div');d.className='conf';d.setAttribute('aria-hidden','true');d.innerHTML=h;document.body.appendChild(d);setTimeout(()=>d.remove(),3600)}
+$.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;const d=t.dataset;
+if(d.s){S.sample=d.s;render();vote('sample',d.s)}
+else if(d.e){S.exp=d.e;render();vote('exp',d.e)}
+else if(d.b){S.ben=d.b;render();vote('benefit',d.b)}
+else if(d.go){S.step=+d.go;if(S.step===1)S.cm=null;render()}
+else if(d.cm){S.cm='wait';render();setTimeout(()=>{S.cm=d.cm;S.step=2;render()},800)}
+else if(d.km){S.km=d.km;S.step=3;render();vote('keio',KMAP[d.km]);confetti()}
+else if(d.reset){S=blank();render()}});
+if(S.step>7)S.step=0;
+render();start();
+</script></body></html>
