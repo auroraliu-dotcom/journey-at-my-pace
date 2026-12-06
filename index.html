@@ -63,7 +63,7 @@ h1{font-family:'Poppins',sans-serif;font-size:28px;line-height:1.15;font-weight:
 .stages{grid-template-columns:repeat(4,1fr)!important}
 .ben{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:13px 14px;border:1.5px solid var(--rule);border-radius:16px;background:#fff;font-size:15px;line-height:1.35}
 .ben .ic{width:44px;height:44px;font-size:19px}.ben[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 3px var(--pale2)}
-.live{margin-top:16px;background:#fff;border:1.5px solid var(--rule);border-radius:18px;padding:14px 16px 12px}
+[data-live]{animation:fd .45s ease both}.live{margin-top:16px;background:#fff;border:1.5px solid var(--rule);border-radius:18px;padding:14px 16px 12px}
 .lh{display:flex;align-items:center;gap:8px;margin-bottom:10px}.lh b{font-family:'Poppins',sans-serif;font-weight:600;font-size:15px}.lh small{margin-left:auto;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .dot{width:8px;height:8px;border-radius:50%;background:#B8C0CA}.dot.s-live{background:#3FA672;box-shadow:0 0 0 0 rgba(63,166,114,.5);animation:pulse 1.8s infinite}@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(63,166,114,0)}100%{box-shadow:0 0 0 0 rgba(63,166,114,0)}}
 .dot.s-error,.dot.s-off{background:#D9534F}
@@ -90,8 +90,8 @@ bag:['Makeup Bag Edit','bag','','Access: Keio BEAUTY LINE event reservation'],
 portrait:['Portrait Day','kimono','','Access: ITSUKI booking + KEIO Points']};
 const BEN={refill:['Extra rewards for refills','↻'],events:['Priority access to beauty events','★'],factory:['Exclusive factory & research center visits','⌂'],testing:['Product testing & research participation','✎']};
 const KEY='jamp_demo_v2';
-const blank=()=>({step:0,sample:null,cm:null,km:null,exp:null,ben:null});
-let S=blank();try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s.step==='number')S=Object.assign(blank(),s);if(S.cm==='wait')S.cm=null}catch(e){}
+const blank=()=>({step:0,sample:null,cm:null,km:null,exp:null,ben:null,ok:{}});
+let S=blank();try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s.step==='number')S=Object.assign(blank(),s);if(S.cm==='wait')S.cm=null;if(!S.ok||typeof S.ok!=='object')S.ok={}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=document.getElementById('app');
 function stages(){const st=S.step<=3?0:S.step===4?1:S.step===5?2:3;return `<div class="stages">${['Sample','6F','Profile','Perks'].map((t,i)=>`<div class="${i===st?'on':i<st?'done':''}">${i+1} · ${t}</div>`).join('')}</div>`}
@@ -102,8 +102,8 @@ const live=q=>`<div data-live="${q}">${resultsHTML(q)}</div>`;
 function render(){let b='';
 if(S.step===0){b=`<p class="k">Sample Station · B1</p><h1>Choose one sample.</h1>
 <div class="grid">${Object.entries(SAMPLES).map(([k,[n,d]])=>`<button class="opt" data-s="${k}" aria-pressed="${S.sample===k}">${ITEM[k]}<span>${n}<br><small>${d}</small></span></button>`).join('')}</div>
-${S.sample?live('sample'):''}
-<div class="foot">${S.sample?`<button class="btn" data-go="1">Continue</button>`:''}</div>`}
+${S.ok.sample?live('sample'):''}
+<div class="foot">${!S.sample?'':S.ok.sample?`<button class="btn" data-go="1">Continue</button>`:`<button class="btn blue" data-ok="sample">Confirm</button>`}</div>`}
 else if(S.step===1){b=S.cm==='wait'?`<p class="k">Sample Station · B1</p><h1>My CHIFURE</h1><div class="wait"><div class="spin"></div>Checking… (demo)</div>`:
 `<p class="k">Sample Station · B1</p><h1>Join or verify My CHIFURE.</h1>
 <div class="list"><button class="row" data-cm="new"><span>Join</span></button>
@@ -127,8 +127,8 @@ ${live('keio')}
 <div class="foot"><button class="btn blue" data-go="4">Next</button></div>`}
 else if(S.step===4){b=`<p class="k">CHIFURE counter · 6F</p><h1>What would bring you to the 6F counter?</h1>
 <div class="list">${Object.entries(EXPS).map(([k,[n,img,d,e]])=>`<button class="exp" data-e="${k}" aria-pressed="${S.exp===k}"><img src="img/${img}.jpg" alt=""><div><b>${n}</b><em>${e}</em></div></button>`).join('')}</div>
-${S.exp?live('exp'):''}
-<div class="foot">${S.exp?`<button class="btn blue" data-go="5">See my Beauty Profile</button>`:''}<button class="btn g" data-go="3">Back</button></div>`}
+${S.ok.exp?live('exp'):''}
+<div class="foot">${!S.exp?'':S.ok.exp?`<button class="btn blue" data-go="5">See my Beauty Profile</button>`:`<button class="btn blue" data-ok="exp">Confirm</button>`}<button class="btn g" data-go="3">Back</button></div>`}
 else if(S.step===5){const [n,d]=SAMPLES[S.sample];const e=EXPS[S.exp];
 b=`<p class="k">My CHIFURE app</p><h1>My Beauty Profile</h1>
 <div class="prof"><div class="hd"><b>My Beauty Profile</b><span class="tag">PROPOSED</span></div>
@@ -142,8 +142,8 @@ b=`<p class="k">My CHIFURE app</p><h1>My Beauty Profile</h1>
 <div class="foot"><button class="btn blue" data-go="6">Next</button><button class="btn g" data-go="4">Back</button></div>`}
 else if(S.step===6){b=`<p class="k">My CHIFURE · Membership</p><h1>What would make you stay?</h1>
 <div class="list">${Object.entries(BEN).map(([k,[n,ic]])=>`<button class="ben" data-b="${k}" aria-pressed="${S.ben===k}"><span class="ic">${ic}</span><span>${n}</span></button>`).join('')}</div>
-${S.ben?live('benefit'):''}
-<div class="foot">${S.ben?`<button class="btn blue" data-go="7">See all live results</button>`:''}<button class="btn g" data-go="5">Back</button></div>`}
+${S.ok.benefit?live('benefit'):''}
+<div class="foot">${!S.ben?'':S.ok.benefit?`<button class="btn blue" data-go="7">See all live results</button>`:`<button class="btn blue" data-ok="benefit">Confirm</button>`}<button class="btn g" data-go="5">Back</button></div>`}
 else{b=`<p class="k">Everyone in the room</p><h1>Live Results</h1>
 ${['sample','keio','exp','benefit'].map(q=>`<div data-live="${q}" data-sub="1">${resultsHTML(q,{title:QT[q]})}</div>`).join('')}
 <div class="foot"><button class="btn g" data-reset="1">Start over</button></div>`}
@@ -153,13 +153,14 @@ const QT={sample:'Sample Preference',keio:'KEIO Membership Interest',exp:'Beauty
 onChange(()=>{document.querySelectorAll('[data-live]').forEach(el=>{const q=el.dataset.live;el.innerHTML=resultsHTML(q,el.dataset.sub?{title:QT[q]}:{})})});
 function confetti(n=60){const C=['#4A7DBA','#F2C14E','#E06B7D','#7BC4B2','#DCE6F0','#1F2328'];let h='';for(let i=0;i<n;i++){const w=6+Math.random()*8;h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;background:${C[i%C.length]};width:${w.toFixed(0)}px;height:${(w*.5).toFixed(0)}px;animation-delay:${(Math.random()*.6).toFixed(2)}s;animation-duration:${(1.8+Math.random()*1.2).toFixed(2)}s"></i>`}const d=document.createElement('div');d.className='conf';d.setAttribute('aria-hidden','true');d.innerHTML=h;document.body.appendChild(d);setTimeout(()=>d.remove(),3600)}
 $.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;const d=t.dataset;
-if(d.s){S.sample=d.s;render();vote('sample',d.s)}
-else if(d.e){S.exp=d.e;render();vote('exp',d.e)}
-else if(d.b){S.ben=d.b;render();vote('benefit',d.b)}
+if(d.s){if(S.sample!==d.s){S.sample=d.s;S.ok.sample=false}render()}
+else if(d.e){if(S.exp!==d.e){S.exp=d.e;S.ok.exp=false}render()}
+else if(d.b){if(S.ben!==d.b){S.ben=d.b;S.ok.benefit=false}render()}
+else if(d.ok){const q=d.ok,v=q==='sample'?S.sample:q==='exp'?S.exp:S.ben;if(!v)return;vote(q,v);confetti(32);t.disabled=true;setTimeout(()=>{S.ok[q]=true;render();const el=document.querySelector('[data-live]');if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'})},650)}
 else if(d.go){S.step=+d.go;if(S.step===1)S.cm=null;render()}
 else if(d.cm){S.cm='wait';render();setTimeout(()=>{S.cm=d.cm;S.step=2;render()},800)}
 else if(d.km){S.km=d.km;S.step=3;render();vote('keio',KMAP[d.km]);confetti()}
-else if(d.reset){S=blank();render()}});
+else if(d.reset){S=blank();window._ls=-1;render()}});
 if(S.step>7)S.step=0;
 render();start();
 </script></body></html>
